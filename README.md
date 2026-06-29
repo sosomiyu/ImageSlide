@@ -68,6 +68,20 @@ Current published executable:
 E:\codexWork\image_slide\publish\ImageSlide-win-x64\ImageSlide.exe
 ```
 
+In the GitHub repository, the runnable app is under:
+
+```text
+publish/ImageSlide-win-x64/ImageSlide.exe
+```
+
+To update an existing PC while keeping saved presets, replace only the program folder/files. User presets are stored separately at:
+
+```text
+%APPDATA%\ImageSlide\presets.json
+```
+
+Do not delete or overwrite that `presets.json` file unless you intentionally want to reset settings.
+
 A desktop shortcut was created at:
 
 ```text
