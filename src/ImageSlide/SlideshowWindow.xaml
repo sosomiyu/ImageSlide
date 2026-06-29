@@ -1,0 +1,56 @@
+<Window x:Class="ImageSlide.SlideshowWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowState="Maximized"
+        Background="#050608"
+        Cursor="None"
+        KeyDown="Window_KeyDown"
+        Loaded="Window_Loaded"
+        SizeChanged="Window_SizeChanged">
+    <Grid>
+        <Canvas x:Name="SlideCanvas" Background="#050608" />
+
+        <Border x:Name="OverlayPanel"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="30"
+                Padding="18,12"
+                Background="#99000000"
+                CornerRadius="6">
+            <StackPanel>
+                <TextBlock x:Name="ClockText"
+                           TextAlignment="Right"
+                           FontSize="44"
+                           FontWeight="SemiBold"
+                           Foreground="#f7f8fb" />
+                <TextBlock x:Name="DateText"
+                           TextAlignment="Right"
+                           FontSize="17"
+                           Foreground="#d2d8e1" />
+                <TextBlock x:Name="FileNameText"
+                           TextAlignment="Right"
+                           FontSize="13"
+                           Foreground="#b8c0cc"
+                           Margin="0,8,0,0"
+                           TextTrimming="CharacterEllipsis"
+                           MaxWidth="520" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="PausedPanel"
+                Visibility="Collapsed"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,32,0,0"
+                Padding="18,10"
+                Background="#aa000000"
+                CornerRadius="6">
+            <TextBlock Text="Paused"
+                       Foreground="#f7f8fb"
+                       FontSize="18"
+                       FontWeight="SemiBold" />
+        </Border>
+    </Grid>
+</Window>

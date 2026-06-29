@@ -1,0 +1,176 @@
+<Window x:Class="ImageSlide.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ImageSlide"
+        Width="1120"
+        Height="940"
+        MinWidth="920"
+        MinHeight="820">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="24" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="ImageSlide" FontSize="30" FontWeight="SemiBold" />
+                <TextBlock Text="Fullscreen collage photo frame" Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <ListBox x:Name="PresetList"
+                     Grid.Row="1"
+                     DisplayMemberPath="Name"
+                     SelectionChanged="PresetList_SelectionChanged"
+                     Background="{StaticResource PanelBrush}"
+                     Foreground="{StaticResource TextBrush}"
+                     BorderBrush="#38404d" />
+
+            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                <Button Content="New Preset" Click="NewPreset_Click" Margin="0,0,0,8" />
+                <Button Content="Duplicate" Click="DuplicatePreset_Click" Margin="0,0,0,8" />
+                <Button Content="Add Recommended" Click="AddRecommended_Click" Margin="0,0,0,8" />
+                <Button Content="Delete" Click="DeletePreset_Click" Margin="0" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Column="2" Background="{StaticResource PanelBrush}" Padding="20" BorderBrush="#38404d" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Preset" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="Name" Foreground="{StaticResource MutedTextBrush}" Margin="0,16,0,6" />
+                    <TextBox x:Name="PresetNameBox" TextChanged="PresetNameBox_TextChanged" />
+                </StackPanel>
+
+                <Grid Grid.Row="1" Margin="0,22,0,22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="300" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Folders" FontSize="18" FontWeight="SemiBold" />
+                        <ListBox x:Name="FolderList"
+                                 Grid.Row="1"
+                                 Margin="0,10,0,12"
+                                 Background="#10131a"
+                                 Foreground="{StaticResource TextBrush}"
+                                 BorderBrush="#38404d" />
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <Button Content="Add Folder" Click="AddFolder_Click" />
+                            <Button Content="Remove" Click="RemoveFolder_Click" />
+                            <CheckBox x:Name="IncludeSubfoldersCheck"
+                                      Content="Include subfolders"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Playback" FontSize="18" FontWeight="SemiBold" />
+
+                            <TextBlock Text="Slide seconds" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <TextBox x:Name="SlideSecondsBox" TextChanged="NumberSetting_TextChanged" />
+
+                            <TextBlock Text="Transition milliseconds" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <TextBox x:Name="TransitionBox" TextChanged="NumberSetting_TextChanged" />
+
+                            <TextBlock Text="Images per slide" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <DockPanel>
+                                <TextBox x:Name="MinImagesBox" Width="70" TextChanged="NumberSetting_TextChanged" />
+                                <TextBlock Text="to" VerticalAlignment="Center" Margin="10,0" Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBox x:Name="MaxImagesBox" Width="70" TextChanged="NumberSetting_TextChanged" />
+                            </DockPanel>
+
+                            <TextBlock Text="Layout style" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <ComboBox x:Name="LayoutStyleBox" SelectionChanged="OptionBox_SelectionChanged">
+                                <ComboBoxItem Content="Mix" IsSelected="True" />
+                                <ComboBoxItem Content="VerticalStrip" />
+                            </ComboBox>
+
+                            <TextBlock Text="Display effect" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <ComboBox x:Name="DisplayEffectBox" SelectionChanged="OptionBox_SelectionChanged">
+                                <ComboBoxItem Content="Focus" IsSelected="True" />
+                                <ComboBoxItem Content="ScaleToFitCenter" />
+                                <ComboBoxItem Content="CropToFitCenter" />
+                                <ComboBoxItem Content="Pan" />
+                                <ComboBoxItem Content="Zoom" />
+                                <ComboBoxItem Content="SmartFocus" />
+                            </ComboBox>
+
+                            <StackPanel x:Name="PanSpeedPanel">
+                                <TextBlock Text="Pan speed" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                                <Slider x:Name="PanSpeedSlider"
+                                        Minimum="5"
+                                        Maximum="100"
+                                        TickFrequency="5"
+                                        ValueChanged="PanSpeedSlider_ValueChanged" />
+                            </StackPanel>
+
+                            <TextBlock Text="Fit mode" Foreground="{StaticResource MutedTextBrush}" Margin="0,14,0,6" />
+                            <ComboBox x:Name="FitModeBox" SelectionChanged="OptionBox_SelectionChanged">
+                                <ComboBoxItem Content="SmartCrop" IsSelected="True" />
+                                <ComboBoxItem Content="Contain" />
+                                <ComboBoxItem Content="FillCenter" />
+                            </ComboBox>
+                            <TextBlock x:Name="FitModeHelpText"
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       TextWrapping="Wrap"
+                                       FontSize="12"
+                                       Margin="0,6,0,0" />
+
+                            <CheckBox x:Name="ShuffleCheck" Content="Shuffle images" Checked="BooleanSetting_Changed" Unchecked="BooleanSetting_Changed" />
+                            <CheckBox x:Name="ShowClockCheck" Content="Show clock" Checked="BooleanSetting_Changed" Unchecked="BooleanSetting_Changed" />
+                            <CheckBox x:Name="ShowDateCheck" Content="Show date" Checked="BooleanSetting_Changed" Unchecked="BooleanSetting_Changed" />
+                            <CheckBox x:Name="ShowFileNameCheck" Content="Show file name" Checked="BooleanSetting_Changed" Unchecked="BooleanSetting_Changed" />
+                            <CheckBox x:Name="SoftBackdropCheck" Content="Use soft backdrop for preserved images" Checked="BooleanSetting_Changed" Unchecked="BooleanSetting_Changed" />
+                            <CheckBox x:Name="SubtleMotionCheck" Content="Subtle center zoom motion" Checked="SubtleMotionCheck_Changed" Unchecked="SubtleMotionCheck_Changed" />
+                            <StackPanel x:Name="SubtleMotionPanel">
+                                <TextBlock Text="Subtle motion speed" Foreground="{StaticResource MutedTextBrush}" Margin="0,8,0,6" />
+                                <Slider x:Name="SubtleMotionSpeedSlider"
+                                        Minimum="5"
+                                        Maximum="100"
+                                        TickFrequency="5"
+                                        ValueChanged="SubtleMotionSpeedSlider_ValueChanged" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <DockPanel Grid.Row="2">
+                    <TextBlock x:Name="StatusText"
+                               Foreground="{StaticResource MutedTextBrush}"
+                               VerticalAlignment="Center"
+                               DockPanel.Dock="Left" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Scan" Click="Scan_Click" />
+                        <Button Content="Save" Click="Save_Click" />
+                        <Button Content="Start Fullscreen" Background="{StaticResource AccentBrush}" Foreground="#07100f" Click="Start_Click" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
