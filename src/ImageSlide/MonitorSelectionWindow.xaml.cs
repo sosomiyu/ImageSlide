@@ -16,6 +16,7 @@ public partial class MonitorSelectionWindow : Window
         MonitorList.ItemsSource = _monitors;
         MonitorList.SelectedIndex = 0;
         AllMonitorsRadio.IsChecked = _monitors.Count > 1;
+        SingleMonitorRadio.IsChecked = _monitors.Count <= 1;
         MonitorList.IsEnabled = AllMonitorsRadio.IsChecked != true;
         UpdateHelpText();
     }
@@ -27,7 +28,7 @@ public partial class MonitorSelectionWindow : Window
             return;
         }
 
-        MonitorList.IsEnabled = AllMonitorsRadio.IsChecked != true;
+        MonitorList.IsEnabled = SingleMonitorRadio.IsChecked == true;
         UpdateHelpText();
     }
 
