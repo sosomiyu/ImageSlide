@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Choose Display"
-        Width="560"
+        Width="580"
         Height="420"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner">
@@ -15,35 +15,32 @@
 
         <StackPanel>
             <TextBlock Text="Choose Slideshow Display" FontSize="22" FontWeight="SemiBold" />
-            <TextBlock Text="Detected monitors are refreshed each time playback starts."
+            <TextBlock Text="Select one or more monitors for playback."
                        Foreground="{StaticResource MutedTextBrush}"
                        Margin="0,6,0,16" />
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
-            <RadioButton x:Name="AllMonitorsRadio"
-                         GroupName="MonitorMode"
-                         Content="All monitors"
-                         Margin="0,0,0,10"
-                         Checked="SelectionMode_Changed" />
-            <RadioButton x:Name="SingleMonitorRadio"
-                         GroupName="MonitorMode"
-                         Content="Selected monitor"
-                         Margin="0,0,0,10"
-                         Checked="SelectionMode_Changed" />
-            <ListBox x:Name="MonitorList"
-                     DisplayMemberPath="Description"
-                     Background="{StaticResource PanelBrush}"
-                     Foreground="{StaticResource TextBrush}"
-                     BorderBrush="#38404d"
-                     MinHeight="210" />
+        <ListBox x:Name="MonitorList"
+                 Grid.Row="1"
+                 Background="{StaticResource PanelBrush}"
+                 Foreground="{StaticResource TextBrush}"
+                 BorderBrush="#38404d"
+                 MinHeight="220">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox Content="{Binding Description}"
+                              IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              Margin="6,4" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <DockPanel Grid.Row="2" Margin="0,18,0,0">
             <TextBlock x:Name="SelectionHelpText"
                        Foreground="{StaticResource MutedTextBrush}"
                        TextWrapping="Wrap"
-                       Margin="0,12,0,0" />
-        </StackPanel>
-
-        <DockPanel Grid.Row="2" Margin="0,20,0,0">
+                       VerticalAlignment="Center"
+                       DockPanel.Dock="Left" />
             <Button Content="Cancel" Click="Cancel_Click" DockPanel.Dock="Right" Margin="8,0,0,0" />
             <Button Content="Start" Background="{StaticResource AccentBrush}" Foreground="#07100f" Click="Start_Click" DockPanel.Dock="Right" />
         </DockPanel>

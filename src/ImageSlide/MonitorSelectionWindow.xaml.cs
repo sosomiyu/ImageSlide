@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using ImageSlide.Models;
 
@@ -5,43 +7,38 @@ namespace ImageSlide;
 
 public partial class MonitorSelectionWindow : Window
 {
-    private readonly List<MonitorTarget> _monitors;
+    private readonly List<SelectableMonitorTarget> _monitors;
 
     public MonitorSelectionResult? SelectionResult { get; private set; }
 
     public MonitorSelectionWindow(IReadOnlyList<MonitorTarget> monitors)
     {
         InitializeComponent();
-        _monitors = monitors.ToList();
+        _monitors = monitors
+            .Select((monitor, index) => new SelectableMonitorTarget(monitor)
+            {
+                IsSelected = index == 0
+            })
+            .ToList();
+
         MonitorList.ItemsSource = _monitors;
-        MonitorList.SelectedIndex = 0;
-        AllMonitorsRadio.IsChecked = _monitors.Count > 1;
-        SingleMonitorRadio.IsChecked = _monitors.Count <= 1;
-        MonitorList.IsEnabled = AllMonitorsRadio.IsChecked != true;
-        UpdateHelpText();
-    }
-
-    private void SelectionMode_Changed(object sender, RoutedEventArgs e)
-    {
-        if (MonitorList is null)
-        {
-            return;
-        }
-
-        MonitorList.IsEnabled = SingleMonitorRadio.IsChecked == true;
         UpdateHelpText();
     }
 
     private void Start_Click(object sender, RoutedEventArgs e)
     {
-        var useAll = AllMonitorsRadio.IsChecked == true;
-        var targets = useAll
-            ? _monitors
-            : MonitorList.SelectedItem is MonitorTarget selected
-                ? [selected]
-                : [_monitors[0]];
+        var selected = _monitors
+            .Where(monitor => monitor.IsSelected)
+            .Select(monitor => monitor.Target)
+            .ToList();
 
-        SelectionResult = new MonitorSelectionResult(targets, useAll);
+        if (selected.Count == 0)
+        {
+            SelectionHelpText.Text = "Select at least one monitor.";
+            return;
+        }
+
+        SelectionResult = new MonitorSelectionResult(selected, selected.Count > 1);
         DialogResult = true;
     }
 
@@ -52,10 +49,43 @@ public partial class MonitorSelectionWindow : Window
 
     private void UpdateHelpText()
     {
-        SelectionHelpText.Text = AllMonitorsRadio.IsChecked == true
-            ? "All monitors mode opens one slideshow window per monitor. Image lists are split per display to reduce duplicate images."
-            : "Single monitor mode sizes the slideshow to the selected display resolution.";
+        SelectionHelpText.Text = "One checked monitor starts one slideshow. Multiple checked monitors start one slideshow per monitor and split images to reduce duplicates.";
     }
 }
 
 public sealed record MonitorSelectionResult(IReadOnlyList<MonitorTarget> Targets, bool UseAllMonitors);
+
+public sealed class SelectableMonitorTarget : INotifyPropertyChanged
+{
+    private bool _isSelected;
+
+    public SelectableMonitorTarget(MonitorTarget target)
+    {
+        Target = target;
+    }
+
+    public MonitorTarget Target { get; }
+    public string Description => Target.Description;
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value)
+            {
+                return;
+            }
+
+            _isSelected = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+}
