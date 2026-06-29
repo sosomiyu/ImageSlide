@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Choose Display"
         Width="580"
-        Height="420"
+        Height="460"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="22">
@@ -35,14 +35,36 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <DockPanel Grid.Row="2" Margin="0,18,0,0">
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
             <TextBlock x:Name="SelectionHelpText"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       Grid.ColumnSpan="3"
                        Foreground="{StaticResource MutedTextBrush}"
                        TextWrapping="Wrap"
-                       VerticalAlignment="Center"
-                       DockPanel.Dock="Left" />
-            <Button Content="Cancel" Click="Cancel_Click" DockPanel.Dock="Right" Margin="8,0,0,0" />
-            <Button Content="Start" Background="{StaticResource AccentBrush}" Foreground="#07100f" Click="Start_Click" DockPanel.Dock="Right" />
-        </DockPanel>
+                       Margin="0,0,0,14" />
+            <Button Grid.Row="1"
+                    Grid.Column="1"
+                    Content="Cancel"
+                    Click="Cancel_Click"
+                    Margin="0,0,8,0" />
+            <Button Grid.Row="1"
+                    Grid.Column="2"
+                    Content="Start Slideshow"
+                    Background="{StaticResource AccentBrush}"
+                    Foreground="#07100f"
+                    Click="Start_Click"
+                    MinWidth="130" />
+        </Grid>
     </Grid>
 </Window>
